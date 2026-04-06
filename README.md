@@ -13,7 +13,7 @@ It provides:
 - Event streaming hooks (publisher port + default EventEmitter adapter)
 
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=CISCODE-MA_AuditKit&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=CISCODE-MA_AuditKit)
-[![npm version](https://img.shields.io/npm/v/@ciscode/auditkit.svg)](https://www.npmjs.com/package/@ciscode/auditkit)
+[![npm version](https://img.shields.io/npm/v/@ciscode/audit-kit.svg)](https://www.npmjs.com/package/@ciscode/audit-kit)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue)](https://www.typescriptlang.org/)
 
