@@ -39,6 +39,8 @@
     "test:cov": "jest --coverage",
     "mutation": "stryker run",
     "bench": "vitest bench",
+    "mutation": "stryker run",
+    "bench": "vitest bench",
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "changeset publish",
@@ -47,6 +49,8 @@
   "peerDependencies": {
     "@nestjs/common": "^10 || ^11",
     "@nestjs/core": "^10 || ^11",
+    "date-fns": "^4",
+    "nanoid": "^5",
     "date-fns": "^4",
     "nanoid": "^5",
     "reflect-metadata": "^0.2.2",
