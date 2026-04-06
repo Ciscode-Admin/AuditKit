@@ -69,6 +69,22 @@ describe("DTO schemas coverage", () => {
     expect(result.success).toBe(false);
   });
 
+  it("rejects invalid actor and invalid enum action in create schema", () => {
+    const invalidActor = CreateAuditLogDtoSchema.safeParse({
+      actor: { id: "u-1", type: "INVALID" },
+      action: AuditActionType.UPDATE,
+      resource: { type: "user", id: "user-1" },
+    });
+    expect(invalidActor.success).toBe(false);
+
+    const invalidActionEnum = CreateAuditLogDtoSchema.safeParse({
+      actor: { id: "u-1", type: ActorType.USER },
+      action: 42,
+      resource: { type: "user", id: "user-1" },
+    });
+    expect(invalidActionEnum.success).toBe(false);
+  });
+
   it("validates audit log response and paginated response", () => {
     const item = {
       id: "log-1",
@@ -87,6 +103,12 @@ describe("DTO schemas coverage", () => {
       pagination: { page: 1, limit: 10, total: 1, pages: 1 },
     });
     expect(pageResult.success).toBe(true);
+
+    const stringTimestampResult = AuditLogResponseDtoSchema.safeParse({
+      ...item,
+      timestamp: new Date().toISOString(),
+    });
+    expect(stringTimestampResult.success).toBe(true);
   });
 
   it("validates stats schema", () => {
@@ -125,5 +147,27 @@ describe("DTO schemas coverage", () => {
 
     const invalidSort = QueryAuditLogsDtoSchema.safeParse({ sort: "-invalid.field" });
     expect(invalidSort.success).toBe(false);
+  });
+
+  it("covers query dto valid sort and date branches", () => {
+    const validSort = QueryAuditLogsDtoSchema.safeParse({ sort: "timestamp" });
+    expect(validSort.success).toBe(true);
+
+    const actorTypeInvalid = QueryAuditLogsDtoSchema.safeParse({ actorType: "invalid" });
+    expect(actorTypeInvalid.success).toBe(false);
+
+    const actionInvalid = QueryAuditLogsDtoSchema.safeParse({ action: 77 });
+    expect(actionInvalid.success).toBe(false);
+
+    const dateRangeValid = QueryAuditLogsDtoWithDateValidationSchema.safeParse({
+      startDate: new Date("2026-04-09T10:00:00.000Z"),
+      endDate: new Date("2026-04-10T10:00:00.000Z"),
+    });
+    expect(dateRangeValid.success).toBe(true);
+
+    const singleDate = QueryAuditLogsDtoWithDateValidationSchema.safeParse({
+      startDate: "2026-04-10T10:00:00.000Z",
+    });
+    expect(singleDate.success).toBe(true);
   });
 });
