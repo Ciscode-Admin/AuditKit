@@ -126,7 +126,7 @@ export const QueryAuditLogsDtoSchema = z.object({
    */
   actorType: z
     .nativeEnum(ActorType, {
-      errorMap: () => ({ message: "Invalid actor type" }),
+      error: () => ({ message: "Invalid actor type" }),
     })
     .optional(),
 
@@ -148,7 +148,7 @@ export const QueryAuditLogsDtoSchema = z.object({
   action: z
     .union([
       z.nativeEnum(AuditActionType, {
-        errorMap: () => ({ message: "Invalid action type" }),
+        error: () => ({ message: "Invalid action type" }),
       }),
       z.string().min(1, "Action cannot be empty"),
     ])
@@ -210,11 +210,7 @@ export const QueryAuditLogsDtoSchema = z.object({
    * Filter by IP address.
    * Example: Get all actions from a specific IP
    */
-  ipAddress: z
-    .string()
-    .ip({ version: "v4" })
-    .or(z.string().ip({ version: "v6" }))
-    .optional(),
+  ipAddress: z.union([z.ipv4(), z.ipv6()]).optional(),
 
   /**
    * Filter by request ID (for distributed tracing).
@@ -257,7 +253,7 @@ export const QueryAuditLogsDtoSchema = z.object({
    * Additional custom filters (database-specific).
    * Allows extending the query with application-specific criteria.
    */
-  customFilters: z.record(z.unknown()).optional(),
+  customFilters: z.record(z.string(), z.unknown()).optional(),
 });
 
 // ============================================================================

@@ -34,7 +34,7 @@ export const ActorResponseSchema = z.object({
   type: z.nativeEnum(ActorType),
   name: z.string().optional(),
   email: z.string().optional(),
-  metadata: z.record(z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 /**
@@ -44,7 +44,7 @@ export const ResourceResponseSchema = z.object({
   type: z.string(),
   id: z.string(),
   label: z.string().optional(),
-  metadata: z.record(z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 /**
@@ -108,10 +108,10 @@ export const AuditLogResponseDtoSchema = z.object({
   // ─────────────────────────────────────────────────────────────────────────
 
   /** Field-level changes (for UPDATE actions) */
-  changes: z.record(FieldChangeResponseSchema).optional(),
+  changes: z.record(z.string(), FieldChangeResponseSchema).optional(),
 
   /** Additional context or metadata */
-  metadata: z.record(z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 
   // ─────────────────────────────────────────────────────────────────────────
   // CONTEXT - Request Information
@@ -221,7 +221,7 @@ export const ErrorResponseSchema = z.object({
   code: z.string().optional(),
 
   /** Additional error details */
-  details: z.record(z.unknown()).optional(),
+  details: z.record(z.string(), z.unknown()).optional(),
 
   /** Timestamp of the error */
   timestamp: z.string().datetime().optional(),
@@ -246,13 +246,13 @@ export const AuditLogStatsSchema = z.object({
   total: z.number().int().min(0),
 
   /** Breakdown by action type */
-  byAction: z.record(z.number().int().min(0)),
+  byAction: z.record(z.string(), z.number().int().min(0)),
 
   /** Breakdown by actor type */
-  byActorType: z.record(z.number().int().min(0)),
+  byActorType: z.record(z.string(), z.number().int().min(0)),
 
   /** Breakdown by resource type */
-  byResourceType: z.record(z.number().int().min(0)),
+  byResourceType: z.record(z.string(), z.number().int().min(0)),
 
   /** Date range covered */
   dateRange: z
