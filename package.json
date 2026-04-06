@@ -57,6 +57,7 @@
   },
   "devDependencies": {
     "@changesets/cli": "^2.30.0",
+    "@eslint/js": "^10.0.1",
     "@nestjs/common": "^11.1.18",
     "@nestjs/core": "^11.1.18",
     "@nestjs/testing": "^11.1.18",
@@ -66,7 +67,7 @@
     "@types/node": "^25.5.2",
     "date-fns": "^4.1.0",
     "eslint": "^10.2.0",
-    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-import-x": "^4.16.2",
     "globals": "^17.4.0",
     "husky": "^9.1.7",
     "jest": "^30.3.0",

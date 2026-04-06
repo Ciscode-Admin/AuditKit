@@ -16,7 +16,7 @@
     "skipLibCheck": true,
     "types": ["jest", "node"],
     "baseUrl": ".",
-    "ignoreDeprecations": "5.0"
+    "ignoreDeprecations": "6.0"
   },
   "include": ["src/**/*.ts", "test/**/*.ts", "benchmarks/**/*.ts"],
   "exclude": ["dist", "node_modules"]

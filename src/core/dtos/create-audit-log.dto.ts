@@ -43,7 +43,7 @@ export const ActorSchema = z.object({
 
   /** Type of actor (user, system, or service) */
   type: z.nativeEnum(ActorType, {
-    errorMap: () => ({ message: "Invalid actor type" }),
+    error: () => ({ message: "Invalid actor type" }),
   }),
 
   /** Optional human-readable name */
@@ -53,7 +53,7 @@ export const ActorSchema = z.object({
   email: z.string().email("Invalid email format").optional(),
 
   /** Optional additional metadata */
-  metadata: z.record(z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 /**
@@ -74,7 +74,7 @@ export const AuditResourceSchema = z.object({
   label: z.string().optional(),
 
   /** Optional additional metadata */
-  metadata: z.record(z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 /**
@@ -95,7 +95,7 @@ export const FieldChangeSchema = z.object({
  *
  * Key = field name, Value = before/after values
  */
-export const ChangeSetSchema = z.record(FieldChangeSchema);
+export const ChangeSetSchema = z.record(z.string(), FieldChangeSchema);
 
 // ============================================================================
 // MAIN DTO SCHEMA
@@ -131,7 +131,7 @@ export const CreateAuditLogDtoSchema = z.object({
    */
   action: z.union([
     z.nativeEnum(AuditActionType, {
-      errorMap: () => ({ message: "Invalid action type" }),
+      error: () => ({ message: "Invalid action type" }),
     }),
     z.string().min(1, "Action cannot be empty"),
   ]),
@@ -159,17 +159,13 @@ export const CreateAuditLogDtoSchema = z.object({
    * Additional context or metadata.
    * Can contain any JSON-serializable data.
    */
-  metadata: z.record(z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 
   /**
    * IP address from which the action was performed.
    * Validated as IPv4 or IPv6.
    */
-  ipAddress: z
-    .string()
-    .ip({ version: "v4" })
-    .or(z.string().ip({ version: "v6" }))
-    .optional(),
+  ipAddress: z.union([z.ipv4(), z.ipv6()]).optional(),
 
   /** User agent string (browser, API client, etc.) */
   userAgent: z.string().optional(),
@@ -211,14 +207,14 @@ export type CreateAuditLogDto = z.infer<typeof CreateAuditLogDtoSchema>;
  *
  * Accepts any plain object - used when auto-detecting changes.
  */
-export const BeforeStateSchema = z.record(z.unknown());
+export const BeforeStateSchema = z.record(z.string(), z.unknown());
 
 /**
  * Schema for "after" object in change tracking.
  *
  * Accepts any plain object - used when auto-detecting changes.
  */
-export const AfterStateSchema = z.record(z.unknown());
+export const AfterStateSchema = z.record(z.string(), z.unknown());
 
 /**
  * Schema for creating an audit log WITH automatic change detection.
