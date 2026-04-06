@@ -3,8 +3,6 @@ name: CI - Release Check
 on:
   pull_request:
     branches: [master]
-  push:
-    branches: [develop]
 
 concurrency:
   group: ci-release-${{ github.ref }}
