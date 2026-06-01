@@ -75,7 +75,7 @@
     "globals": "^17.4.0",
     "husky": "^9.1.7",
     "jest": "^30.3.0",
-    "lint-staged": "^16.4.0",
+    "lint-staged": "^17.0.7",
     "nanoid": "^5.0.9",
     "prettier": "^3.8.1",
     "reflect-metadata": "^0.2.2",
@@ -87,7 +87,7 @@
     "vitest": "^4.1.2"
   },
   "optionalDependencies": {
-    "@rollup/rollup-linux-x64-gnu": "4.59.0",
-    "@rollup/rollup-linux-x64-musl": "4.59.0"
+    "@rollup/rollup-linux-x64-gnu": "4.60.4",
+    "@rollup/rollup-linux-x64-musl": "4.60.4"
   }
 }
